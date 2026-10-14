@@ -1,0 +1,30 @@
+From 5955b57cc477726f6d345674a466d72a92883652 Mon Sep 17 00:00:00 2001
+From: Mohammed Ali Shihab K <mohamk@qti.qualcomm.com>
+Date: Wed, 9 Sep 2026 17:52:33 +0530
+Subject: [PATCH] cryptodev-module: include linux/mm.h and add nth_page
+ fallback for kernel 6.18
+
+Upstream-Status: Inappropriate [Yocto5.2 backport compatibility for kernel6.18 Option-B migration]
+Signed-off-by: Mohammed Ali Shihab K <mohamk@qti.qualcomm.com>
+---
+ util.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/util.c b/util.c
+index 9eba483..e33d557 100644
+--- a/util.c
++++ b/util.c
+@@ -21,6 +21,10 @@
+ 
+ #include <crypto/scatterwalk.h>
+ #include <linux/scatterlist.h>
++#include <linux/mm.h>
++#ifndef nth_page
++#define nth_page(page,n) pfn_to_page(page_to_pfn(page) + (n))
++#endif
+ #include "util.h"
+ 
+ /* These were taken from Maxim Levitsky's patch to lkml.
+-- 
+2.34.1
+
