@@ -15,6 +15,8 @@ S = "${WORKDIR}/vendor/qcom/opensource/location/integration_api"
 
 DEPENDS = "loc-socket location-api-msg-proto location-client-api-hdr abseil-cpp loc-diag-iface-hdr"
 
+LOC_EAP_CONF = " --with-external_ap_includes "
+
 # Include unversioned .so files in the main package
 FILES:${PN} += "${libdir}/lib*.so.*"
 FILES:${PN} += "${libdir}/lib*.so"
