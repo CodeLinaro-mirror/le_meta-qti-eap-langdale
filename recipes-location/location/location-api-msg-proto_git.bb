@@ -12,6 +12,8 @@ S = "${WORKDIR}/vendor/qcom/opensource/location/location_api_msg_proto"
 
 DEPENDS = "glib-2.0 protobuf protobuf-native abseil-cpp loc-pla-hdr gps-utils"
 
+LOC_EAP_CONF = " --with-external_ap_includes "
+
 FILES:${PN} += "${libdir}/*"
 
 # Include unversioned .so files in the main package
